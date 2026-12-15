@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Retirement Number</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">FINANCIAL PLANNING • YOUR NUMBER</p>
+          <h1>Retirement <span>Number</span></h1>
+          <p class="subtitle">Plan inflation-adjusted expenses, a growing SIP, and a practical financial-independence target.</p>
+        </div>
+        <div class="orientation-hint" aria-label="Responsive on portrait and landscape screens">
+          <span class="phone-icon"></span><span class="screen-icon"></span>
+          <small>Portrait + landscape</small>
+        </div>
+      </header>
+
+      <aside class="notice" role="note" aria-label="Important estimate disclaimer">
+        <span class="notice-icon">!</span>
+        <p><strong>Estimate only.</strong> This website gives educational estimates from the values you enter. It is not a guarantee, an official or police-certified calculation, or financial, tax, legal, or investment advice.</p>
+      </aside>
+
+      <section class="calculator-card" aria-labelledby="calculator-heading">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">BASED ON THE VIDEO</p>
+            <h2 id="calculator-heading">Build your plan</h2>
+          </div>
+          <button id="reset" class="text-button" type="button">Reset</button>
+        </div>
+
+        <div class="income-profile" aria-label="Monthly income profile used by every calculator">
+          <div class="profile-heading"><span class="result-label">YOUR MONTHLY PROFILE</span><small>Used in every calculation below. Emergency target = 6 months of essential expenses + EMI.</small></div>
+          <label>Income type <select id="income-type"><option value="job">Job / salary</option><option value="business">Business / self-employed</option></select></label>
+          <label id="gross-income-label">Monthly take-home income (₹) <input id="monthly-income" type="number" min="0" value="40000" inputmode="numeric" /></label>
+          <label id="business-cost-field">Monthly business costs (₹) <input id="business-cost" type="number" min="0" value="0" inputmode="numeric" /></label>
+          <label>Essential monthly expenses (₹) <input id="essential-expense" type="number" min="0" value="30000" inputmode="numeric" /></label>
+          <label>Monthly EMI / debt payment (₹) <input id="emi" type="number" min="0" value="0" inputmode="numeric" /></label>
+          <label>Current emergency fund (₹) <input id="emergency-current" type="number" min="0" value="0" inputmode="numeric" /></label>
+          <label>Build fund in (months) <input id="emergency-months" type="number" min="1" value="12" inputmode="numeric" /></label>
+        </div>
+
+        <form id="probability-form" novalidate>
+          <div id="target-fields" class="field-panel active combined-panel">
+            <h3>Retirement target</h3>
+            <label>Current monthly expense (₹) <input id="expense" type="number" min="0" value="30000" inputmode="numeric" /></label>
+            <label>Years until retirement <input id="target-years" type="number" min="1" value="25" inputmode="numeric" /></label>
+            <label>Expected inflation (%) <input id="inflation" type="number" min="0" step="0.1" value="6" inputmode="decimal" /></label>
+            <label>Withdrawal rate (%) <input id="withdrawal" type="number" min="0.1" step="0.1" value="3.5" inputmode="decimal" /></label>
+            <p class="helper wide"><strong>Important:</strong> This is an educational estimate based on the values you enter. It is not a guarantee, an official/police-certified calculation, or financial, tax, legal, or investment advice. Please verify important decisions with a qualified professional.</p>
+          </div>
+
+          <div id="sip-fields" class="field-panel active combined-panel">
+            <h3>Step-up SIP</h3>
+            <label>Starting monthly SIP (₹) <input id="sip" type="number" min="0" value="15000" inputmode="numeric" /></label>
+            <label>Investment period (years) <input id="sip-years" type="number" min="1" value="15" inputmode="numeric" /></label>
+            <label>Expected annual return (%) <input id="return-rate" type="number" min="0" step="0.1" value="12" inputmode="decimal" /></label>
+            <label>Annual SIP increase (%) <input id="step-up" type="number" min="0" step="0.1" value="10" inputmode="decimal" /></label>
+            <p class="helper wide">The story begins with a ₹15,000 monthly SIP and increases it by 10% each year.</p>
+          </div>
+
+          <div id="tax-fields" class="field-panel active combined-panel">
+            <h3>Optional tax estimate</h3>
+            <label>Sale value (₹) <input id="sale" type="number" min="0" value="2000000" inputmode="numeric" /></label>
+            <label>Purchase value (₹) <input id="cost" type="number" min="0" value="800000" inputmode="numeric" /></label>
+            <label>LTCG exemption (₹) <input id="exemption" type="number" min="0" value="125000" inputmode="numeric" /></label>
+            <label>Tax rate (%) <input id="tax-rate" type="number" min="0" step="0.1" value="12.5" inputmode="decimal" /></label>
+            <p class="helper wide">Illustrative equity LTCG estimate; tax rules can change. Verify current rules with a qualified professional.</p>
+          </div>
+
+          <button class="calculate" type="submit">Calculate complete plan <span>→</span></button>
+        </form>
+
+        <output id="result" class="result" aria-live="polite">
+          <span class="result-label">COMPLETE PLAN</span>
+          <strong>₹4.40 Cr</strong>
+          <span class="percentage">Retirement target</span>
+          <p>Includes retirement target, SIP projection, emergency fund and optional tax estimate.</p>
+        </output>
+      </section>
+
+      <section class="quick-examples" aria-labelledby="examples-heading">
+        <div class="section-heading"><p class="eyebrow">QUICK START</p><h2 id="examples-heading">Lesson examples</h2></div>
+        <div class="example-grid">
+          <button class="example" data-example="default" type="button"><span class="example-icon green">◎</span><span><b>Complete example</b><small>Retirement, SIP and emergency fund</small></span><em>All</em></button>
+          <button class="example" data-example="job" type="button"><span class="example-icon card">↗</span><span><b>Job income plan</b><small>Salary + monthly savings</small></span><em>Job</em></button>
+          <button class="example" data-example="business" type="button"><span class="example-icon dice">₹</span><span><b>Business income plan</b><small>Revenue minus business costs</small></span><em>Business</em></button>
+        </div>
+      </section>
+    </main>
+    <footer>Educational illustration only • Investment returns and tax rules are not guaranteed</footer>
+    <script src="app.js"></script>
+  </body>
+</html>
